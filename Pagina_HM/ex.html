@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mi WebAR Chingona</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <!-- Librerías necesarias -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+  <!-- Escena AR -->
+  <a-scene embedded arjs="sourceType: webcam;">
+
+    <!-- Marcador que busca el cuadrito Hiro -->
+    <a-marker preset="hiro">
+      <!-- Aquí va tu objeto 3D -->
+      <a-box position="0 0.5 0" rotation="0 45 0" color="#ff0000"
+             animation="property: rotation; to: 0 405 0; loop: true; dur: 5000">
+      </a-box>
+      <a-text value="Brujería AR 🧙‍♂️" position="-0.5 1 0" color="#ffffff"></a-text>
+    </a-marker>
+
+    <!-- La cámara que AR.js controla -->
+    <a-entity camera></a-entity>
+
+  </a-scene>
+</body>
+</html>
